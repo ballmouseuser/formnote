@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build -- --webpack"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Next.js App Router and API routes use Netlify's automatic Next.js adapter.
+# Register Supabase values in the Netlify UI; do not put credentials here.

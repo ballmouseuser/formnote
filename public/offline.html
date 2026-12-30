@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#527457">
+  <title>인터넷 연결 확인 · 팜노트</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:28px 20px;background:#f8f9f5;color:#293a30;font:18px/1.8 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}main{width:100%;max-width:480px;padding:32px 24px;border:1px solid #cad7c0;border-radius:20px;background:#fffefb}img{display:block;width:76px;height:76px;margin-bottom:24px;border-radius:18px}h1{font-size:28px;line-height:1.5;margin:0 0 18px}p{margin:14px 0;color:#526349}.actions{display:grid;gap:14px;margin-top:28px}button,a{min-height:60px;border:1px solid #a9ba9c;border-radius:12px;padding:14px;text-align:center;font:inherit;font-size:18px;font-weight:600;line-height:1.6;cursor:pointer;text-decoration:none;color:#3c5a30;background:#fff}button{background:#527457;color:#fff;border-color:#527457}button:focus-visible,a:focus-visible{outline:3px solid #365e30;outline-offset:4px}.note{font-size:16px;margin-top:24px}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/icons/farmnote-192.png" alt="" width="76" height="76">
+    <h1>인터넷 연결을 확인해 주세요</h1>
+    <p>팜노트에 연결하지 못했어요.<br>와이파이나 모바일 데이터를 켠 뒤 다시 시도해 주세요.</p>
+    <p>오프라인에서는 계정 로그인과 일지 조회·저장을 할 수 없어요.</p>
+    <div class="actions">
+      <button type="button" onclick="window.location.reload()">다시 연결하기</button>
+      <a href="/">농장 홈으로</a>
+    </div>
+    <p class="note">다시 연결하면 계정에 저장된 일지를 불러올 수 있어요.</p>
+  </main>
+</body>
+</html>

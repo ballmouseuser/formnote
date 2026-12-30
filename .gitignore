@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+test-results/
+playwright-report/
+.env*
+!.env.example
+.npm-cache/
+/Microsoft/
+.test-build/
