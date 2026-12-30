@@ -25,7 +25,7 @@ export function FarmApp({ account, onLogout }: { account?: Account; onLogout?: (
   function navigate(value: View) { setView(value); setMenu(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
   function create(task?: string) { const entry = newJournal(); if (task) entry.task = task; if (task === "수확") entry.stage = "수확"; setEditing(false); setDraft(entry); }
   async function save(entry: Journal) { try { await store.save(entry, editing); setDraft(null); setSelected(null); setToast(editing ? "수정한 내용을 저장했어요." : "오늘의 농장일지를 저장했어요."); return null; } catch (error) { return error instanceof Error ? error.message : "저장하지 못했어요. 다시 시도해 주세요."; } }
-  async function remove() { if (!selected) return; try { await store.remove(selected.id); setSelected(null); setToast("농장일지를 삭제했어요."); } catch (error) { setToast(error instanceof Error ? error.message : "삭제하지 못했어요."); } }
+  async function remove() { if (!selected) return; await store.remove(selected.id); setSelected(null); setToast("농장일지를 삭제했어요."); }
   async function logout() { setLoggingOut(true); try { await onLogout?.(); } catch (error) { setToast(error instanceof Error ? error.message : "로그아웃하지 못했어요."); } finally { setLoggingOut(false); } }
   async function refresh() { if (!pending) await store.reload(); }
   function download(raw = false) {

@@ -1,0 +1,75 @@
+/* Keep the detail actions in the dialog frame; only its contents scroll. */
+.modal.modal-detail {
+  width: min(760px, calc(100% - 32px));
+  height: min(820px, 90dvh);
+  max-height: 90dvh;
+  margin: auto;
+  overflow: hidden;
+}
+
+.modal.modal-detail[open], .modal.modal-confirm[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-detail > .modal-header,
+.modal-detail > .modal-footer,
+.modal-confirm > .modal-header,
+.modal-confirm > .modal-footer {
+  position: static;
+  flex: 0 0 auto;
+}
+
+.modal-detail > .detail-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.modal-detail > .detail-body:focus-visible { outline: 3px solid #365e30; outline-offset: -4px; }
+
+/* The confirmation is a separate, centered native modal, even on a phone. */
+.modal.modal-confirm {
+  width: min(460px, calc(100% - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid #cad7c0;
+  border-radius: 20px;
+}
+
+.modal-confirm .eyebrow { display: none; }
+.modal-confirm .modal-header { padding: 22px 24px 18px; }
+.modal-confirm .modal-header h2 { font-size: 22px; line-height: 1.6; }
+.modal-confirm .modal-header .small { font-size: 16px; color: #586750; line-height: 1.8; }
+.delete-confirmation-body {
+  min-height: 0;
+  padding: 20px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 18px;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: #425b37;
+}
+.delete-confirmation-body p + p { margin-top: 8px; }
+.delete-confirmation-body .alert { margin: 18px 0 0; }
+.modal-confirm .modal-footer { padding: 16px 24px calc(16px + env(safe-area-inset-bottom)); gap: 12px; }
+.modal-confirm .modal-footer > .btn { flex: 1; min-height: 56px; font-size: 18px; }
+
+@media (max-width: 1023px) {
+  .modal.modal-detail {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .modal-confirm .modal-header { padding-left: 20px; padding-right: 20px; }
+  .delete-confirmation-body { padding-left: 20px; padding-right: 20px; }
+  .modal-confirm .modal-footer { padding-left: 20px; padding-right: 20px; }
+}

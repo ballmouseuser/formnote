@@ -26,10 +26,11 @@ test("일지 작성, 새로고침, 검색, 수정과 삭제", async ({ page }) =
   await dialog.getByRole("button", { name: "수정 내용 저장" }).click();
   await page.getByRole("heading", { name: "오전 관수 완료" }).click();
   await dialog.getByRole("button", { name: "삭제", exact: true }).click();
-  await dialog.getByRole("button", { name: "취소", exact: true }).click();
+  const confirmation = page.getByRole("alertdialog", { name: "일지를 삭제할까요?", exact: true });
+  await confirmation.getByRole("button", { name: "취소", exact: true }).click();
   await expect(dialog.getByText("작업 내용", { exact: true })).toBeVisible();
   await dialog.getByRole("button", { name: "삭제", exact: true }).click();
-  await dialog.getByRole("button", { name: "삭제하기", exact: true }).click();
+  await confirmation.getByRole("button", { name: "삭제하기", exact: true }).click();
   await expect(page.getByRole("heading", { name: "우리 농장의 첫 이야기를 남겨 보세요" })).toBeVisible();
 });
 

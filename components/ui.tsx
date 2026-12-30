@@ -1,11 +1,41 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, type RefObject } from "react";
 import { X, Sprout } from "lucide-react";
 
-export function Modal({ title, subtitle, children, onClose, wide = false }: { title: string; subtitle?: string; children: React.ReactNode; onClose: () => void; wide?: boolean }) {
+let openModals = 0;
+let originalBodyOverflow = "";
+function lockBodyScroll() {
+  if (openModals === 0) originalBodyOverflow = document.body.style.overflow;
+  openModals++;
+  document.body.style.overflow = "hidden";
+  return () => {
+    openModals--;
+    if (openModals === 0) document.body.style.overflow = originalBodyOverflow;
+  };
+}
+
+export function Modal({ title, subtitle, children, onClose, wide = false, variant = "default", role = "dialog", closeDisabled = false, initialFocusRef }: {
+  title: string; subtitle?: string; children: React.ReactNode; onClose: () => void; wide?: boolean;
+  variant?: "default" | "detail" | "confirm"; role?: "dialog" | "alertdialog";
+  closeDisabled?: boolean; initialFocusRef?: RefObject<HTMLElement | null>;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { const dialog = ref.current; dialog?.showModal(); const previous = document.body.style.overflow; document.body.style.overflow = "hidden"; return () => { dialog?.close(); document.body.style.overflow = previous; }; }, []);
-  return <dialog ref={ref} className={`modal ${wide ? "modal-wide" : ""}`} onCancel={e => { e.preventDefault(); onClose(); }} aria-labelledby="dialog-title"><header className="modal-header"><div><p className="eyebrow">MY FARM JOURNAL</p><h2 id="dialog-title">{title}</h2>{subtitle && <p className="muted small">{subtitle}</p>}</div><button className="icon-button" onClick={onClose} aria-label="닫기"><X size={23} /></button></header>{children}</dialog>;
+  const id = useId(); const titleId = `${id}-title`; const subtitleId = `${id}-subtitle`;
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialog.showModal();
+    const unlock = lockBodyScroll();
+    initialFocusRef?.current?.focus({ preventScroll: true });
+    return () => {
+      try {
+        dialog.close();
+        if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+      } finally { unlock(); }
+    };
+  }, [initialFocusRef]);
+  return <dialog ref={ref} role={role} className={`modal ${wide ? "modal-wide" : ""} ${variant !== "default" ? `modal-${variant}` : ""}`} onCancel={e => { e.preventDefault(); if (!closeDisabled) onClose(); }} aria-labelledby={titleId} aria-describedby={subtitle ? subtitleId : undefined}><header className="modal-header"><div><p className="eyebrow">MY FARM JOURNAL</p><h2 id={titleId}>{title}</h2>{subtitle && <p id={subtitleId} className="muted small">{subtitle}</p>}</div><button type="button" className="icon-button" onClick={onClose} disabled={closeDisabled} aria-label="닫기"><X size={23} /></button></header>{children}</dialog>;
 }
 export function Brand() { return <div className="brand"><span className="brand-mark"><Sprout size={27} strokeWidth={2} /></span><span>팜노트<span className="brand-en">farmnote</span></span></div>; }
 export function Badge({ children, tone = "green" }: { children: React.ReactNode; tone?: "green" | "pink" | "neutral" | "blue" }) { return <span className={`badge badge-${tone}`}>{children}</span>; }

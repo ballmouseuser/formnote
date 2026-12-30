@@ -3,6 +3,7 @@ import "./globals.css";
 import "@/components/auth.css";
 import "./mobile-accessibility.css";
 import "./pwa.css";
+import "./dialogs.css";
 import { PwaProvider } from "@/components/pwa-provider";
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#527457", colorScheme: "light" };
 export const metadata: Metadata = {
